@@ -1,0 +1,20 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+.DS_Store
+
+# 本机身份配置、明文导出、密钥（共享凭据只以 secrets/*.enc.json 密文进 Git）
+.local/
+.env
+.env.*
+*.pem
+*.key
+*.agekey
+secrets/*
+!secrets/registry.json
+!secrets/*.enc.json
+!secrets/README.md
+secrets/*.tmp
+
+server/spaces.local.json

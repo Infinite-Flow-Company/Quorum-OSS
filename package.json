@@ -1,0 +1,47 @@
+{
+  "name": "quorum",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "quorum": "daemon/src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test \"shared/*.test.ts\" \"server/src/*.test.ts\" \"daemon/src/*.test.ts\"",
+    "typecheck": "tsc -p server && tsc -p daemon",
+    "dev:server": "wrangler dev --config server/wrangler.toml",
+    "deploy:server": "wrangler deploy --config server/wrangler.toml",
+    "daemon": "node daemon/src/cli.ts",
+    "smoke": "node scripts/m1-smoke.ts",
+    "smoke:discussion": "node scripts/discussion-smoke.ts",
+    "smoke:discussion:harness": "node scripts/discussion-smoke.ts --harness",
+    "smoke:m2": "node scripts/m2-smoke.ts",
+    "smoke:m3": "node scripts/m3-smoke.ts",
+    "probe:m3": "node scripts/runtime-probe-revise.ts",
+    "test:secrets": "python3 -m unittest discover -s scripts -p test_secrets.py",
+    "check:secrets": "python3 scripts/check-secrets.py"
+  },
+  "dependencies": {
+    "smol-toml": "^1.9.1",
+    "ws": "^8.22.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261104.1",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.18.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.158.0"
+  },
+  "description": "Bring each teammate's local coding agent into Feishu discussions.",
+  "version": "0.8.0-alpha.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Infinite-Flow-Company/Quorum-OSS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Infinite-Flow-Company/Quorum-OSS/issues"
+  }
+}

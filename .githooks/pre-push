@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+# 检查每个要推送的提交
+while read -r local_ref local_oid remote_ref remote_oid; do
+  case "$local_oid" in
+    0000000000000000000000000000000000000000) continue ;;
+  esac
+  python3 scripts/check-secrets.py --ref "$local_oid" || exit 1
+done

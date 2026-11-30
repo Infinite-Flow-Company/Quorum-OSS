@@ -1,0 +1,2 @@
+# Run python3 scripts/secrets.py init --name <your-name> to configure your own recipients.
+creation_rules: []

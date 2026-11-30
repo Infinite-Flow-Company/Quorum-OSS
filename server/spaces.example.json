@@ -1,0 +1,11 @@
+{
+  "team": {
+    "chat_id": "oc_example",
+    "repo_url": "https://github.com/YOUR-ORG/YOUR-PROJECT",
+    "default_branch": "main",
+    "app_id": "cli_example",
+    "app_secret": "REPLACE_ME",
+    "encrypt_key": "REPLACE_ME",
+    "verification_token": "REPLACE_ME"
+  }
+}
